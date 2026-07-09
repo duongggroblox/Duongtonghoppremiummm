@@ -1,0 +1,219 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "GraiIntro"
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local bg = Instance.new("Frame")
+bg.Size = UDim2.new(1,0,1,0)
+bg.BackgroundColor3 = Color3.fromRGB(0,0,0)
+bg.BackgroundTransparency = 0.3
+bg.Parent = gui
+
+local logo = Instance.new("ImageLabel")
+logo.Parent = gui
+logo.AnchorPoint = Vector2.new(0.5,0.5)
+logo.Position = UDim2.new(0.5,0,0.5,0)
+logo.Size = UDim2.new(0,0,0,0)
+logo.BackgroundTransparency = 1
+logo.Image = "rbxassetid://77111304194141"
+logo.ImageTransparency = 1
+
+TweenService:Create(logo, TweenInfo.new(1.5, Enum.EasingStyle.Elastic, Enum.EasingDirection.Out), {
+    Size = UDim2.new(0,200,0,200),
+    ImageTransparency = 0
+}):Play()
+
+spawn(function()
+    while logo.Parent do
+        logo.Rotation = logo.Rotation + 0.5
+        wait(0.01)
+    end
+end)
+
+local msg = Instance.new("TextLabel")
+msg.Parent = gui
+msg.AnchorPoint = Vector2.new(0.5,0)
+msg.Position = UDim2.new(0.5,0,0.75,0)
+msg.Size = UDim2.new(0,600,0,80)
+msg.BackgroundTransparency = 1
+msg.Text = "Duong Hub"
+msg.TextColor3 = Color3.fromRGB(0,255,255)
+msg.Font = Enum.Font.GothamBlack
+msg.TextScaled = true
+msg.TextStrokeTransparency = 0
+msg.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+msg.TextTransparency = 1
+
+TweenService:Create(msg, TweenInfo.new(1.2), {TextTransparency=0}):Play()
+
+wait(4)
+
+TweenService:Create(logo, TweenInfo.new(1.2), {ImageTransparency=1}):Play()
+TweenService:Create(msg, TweenInfo.new(1.2), {TextTransparency=1}):Play()
+TweenService:Create(bg, TweenInfo.new(1.2), {BackgroundTransparency=1}):Play()
+wait(1.5)
+
+gui:Destroy()
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+local ImageButton = Instance.new("ImageButton")
+ImageButton.Parent = ScreenGui
+ImageButton.BackgroundColor3 = Color3.fromRGB(0,0,0)
+ImageButton.BorderSizePixel = 0
+ImageButton.Position = UDim2.new(0.1,0,0.15,0)
+ImageButton.Size = UDim2.new(0,40,0,40)
+ImageButton.Draggable = true
+ImageButton.Image = "rbxassetid://77111304194141"
+
+local UICorner = Instance.new("UICorner")
+UICorner.Parent = ImageButton
+UICorner.CornerRadius = UDim.new(1,10)
+
+ImageButton.MouseButton1Down:Connect(function()
+    game:GetService("VirtualInputManager"):SendKeyEvent(true,Enum.KeyCode.End,false,game)
+end)
+
+repeat wait() until game:IsLoaded()
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+
+local Window = Fluent:CreateWindow({
+    Title="Duong Hub",
+    SubTitle="Script Hub",
+    TabWidth=157,
+    Size=UDim2.fromOffset(480,350),
+    Acrylic=true,
+    Theme="Dark",
+    MinimizeKey=Enum.KeyCode.End
+})
+
+local Tabs = {
+    Info = Window:AddTab({Title="Info"}),
+    BloxFruits = Window:AddTab({Title="Blox Fruits"}),
+    GAG2 = Window:AddTab({Title="Grow A Garden"}),
+    MM2 = Window:AddTab({Title="MM2"}),
+    Speed1 = Window:AddTab({Title="+1 Speed"}),
+    Night99 = Window:AddTab({Title="99 Nights"}),
+    DeadRails = Window:AddTab({Title="Dead Rails"}),
+    Brainrot = Window:AddTab({Title="Steal A Brainrot"}),
+    AnimalHosp = Window:AddTab({Title="Animal Hospital"}),
+    BanHammer = Window:AddTab({Title="Ban Hammer"}),
+    CookiedFE = Window:AddTab({Title="Cookied FE"}),
+    Godmode = Window:AddTab({Title="Godmode"}),
+    FlyGuiV3 = Window:AddTab({Title="Fly GUI V3"}),
+    SonicR15 = Window:AddTab({Title="Sonic R15"}),
+    Evomon = Window:AddTab({Title="Evomon"}),
+    Popular = Window:AddTab({Title="Popular"}),
+    Universal = Window:AddTab({Title="Universal"})
+}
+
+Tabs.Info:AddButton({
+    Title="Duong Hub",
+    Description="Script Hub",
+    Callback=function()
+        setclipboard("Duong Hub Script")
+    end
+})
+
+Tabs.BloxFruits:AddButton({Title="Redz Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/newredz/BloxFruits/refs/heads/main/Source.luau"))() end) end})
+Tabs.BloxFruits:AddButton({Title="HOHO Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/acsu123/HOHO_H/main/Loading_UI"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Speed Hub X",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Min Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/LuaCrack/Min/refs/heads/main/MinXt2Eng"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Thunder Z",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/ThunderZ-05/ThunderZ/main/ThunderZ.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Fix Lag",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/TurboLite/Script/main/FixLag.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="W-Azure",Callback=function() pcall(function() loadstring(game:HttpGet("https://api.luarmor.net/files/v3/loaders/85e904ae1ff30824c1aa007fc7324f8f.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Banana Kaitun",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Bug May Man",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/NaNaTV36/randomfruit/refs/heads/main/NaNabuffmayman.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Longhihi Tong Hop",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/longhihilonghihi-hub/ScriptTongHop-/refs/heads/main/MainTongHop.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Bear Hub Premium",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Huylovemy/Banana/refs/heads/main/BearHudPremiumbetalua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Night Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/WhiteX1208/Scripts/refs/heads/main/HopScript.luau"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Gravity Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-GravityHub/BloxFruit/refs/heads/main/Main.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Quantum Onyx Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Kaitun Cyrbong",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/mizuharasup/free/refs/heads/main/cy.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Tay Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/VTDROBLOX/Animehub/refs/heads/main/Tayhub.txt"))() end) end})
+Tabs.BloxFruits:AddButton({Title="OK Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/fakekuri/Okhubhere/refs/heads/main/MainBloxFruit.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Cokka Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/UserDevEthical/Loadstring/main/CokkaHub.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Dio Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/DIO862/Dio-hub-Scripts/refs/heads/main/DIOLoader.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="TuanAnhIOS Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/AnhTuanDzai-Hub/TuanAnhIOS/refs/heads/main/TuanAnhIOS.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Tumadam Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://github.com/Tumadam/cwertyur/raw/refs/heads/main/TumadamEng.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="Nana Tong Hop",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/NaNacuti/tonghopscriptnanatv/refs/heads/main/NaNaAllscript.lua"))() end) end})
+Tabs.BloxFruits:AddButton({Title="AnDepZai Beta",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/AnDepZaiHub/AnDepZaiHubBeta/refs/heads/main/AnDepZaiHubBeta.lua"))() end) end})
+
+Tabs.GAG2:AddButton({Title="GAG2 Script",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/GAG2-Script/main/GAG2.lua"))() end) end})
+Tabs.GAG2:AddButton({Title="GAG2 Kaitun",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-GravityHub/GrowAGarden2/refs/heads/main/Kaitun.lua"))() end) end})
+Tabs.GAG2:AddButton({Title="Banana Main GAG2",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/x2RunE/paid_script_cracked/refs/heads/main/banana-cat/gag2MainLoader.lua"))() end) end})
+Tabs.GAG2:AddButton({Title="Dupe Fake GAG2",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/scripteredwinter/scripts/refs/heads/main/gag2spawner"))() end) end})
+Tabs.GAG2:AddButton({Title="Du Bao GAG2",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua"))() end) end})
+Tabs.GAG2:AddButton({Title="UB Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://gitlab.com/r_soft/main/-/raw/main/LoadUB.lua"))() end) end})
+Tabs.GAG2:AddButton({Title="Milk Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/lifelinh/Milk/refs/heads/main/126884695634066"))() end) end})
+Tabs.GAG2:AddButton({Title="JN Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/JNHHGaming/Grow-a-garden/refs/heads/main/JN%20HH%20Gaming"))() end) end})
+Tabs.GAG2:AddButton({Title="Bonk Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://bonkhub.online/loader.lua"))() end) end})
+
+Tabs.MM2:AddButton({Title="MM2 Script",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/AnOnYmOuS1o1/Murder-Mystery-2/main/MM2.lua"))() end) end})
+Tabs.MM2:AddButton({Title="Eclipse Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Eclipse-Software/Eclipse-Hub/main/Loader.lua"))() end) end})
+Tabs.MM2:AddButton({Title="Horizon MM2",Callback=function() pcall(function() loadstring(game:HttpGet("https://pastefy.app/wwfom1bK/raw"))() end) end})
+Tabs.MM2:AddButton({Title="Thunder Hub MM2",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Roman34296589/SnapSanixHUB/refs/heads/main/SnapSanixHUB.lua"))() end) end})
+
+Tabs.Speed1:AddButton({Title="+1 Speed Script",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/Speed1-Script/main/Speed1.lua"))() end) end})
+Tabs.Speed1:AddButton({Title="Hoshi Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Fluxyyy333/HoshiOnTop/main/loader.lua"))() end) end})
+Tabs.Speed1:AddButton({Title="Lumin Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/180115bec8211cd16c13e86027066440.lua"))() end) end})
+Tabs.Speed1:AddButton({Title="Sar Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://pastebin.com/raw/PXGf6qSS"))() end) end})
+Tabs.Speed1:AddButton({Title="Lost Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/lastxvc/-1-speed-keyboard/refs/heads/main/script"))() end) end})
+
+Tabs.Night99:AddButton({Title="99 Night Script",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/99Night-Script/main/99Night.lua"))() end) end})
+Tabs.Night99:AddButton({Title="Foxname Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/caomod2077/Script/refs/heads/main/FoxnameHub.lua"))() end) end})
+Tabs.Night99:AddButton({Title="H4x Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/H4xScripts/Loader/refs/heads/main/loader.lua"))() end) end})
+Tabs.Night99:AddButton({Title="Ringta Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/wehibuyfgyuwe/99nights.github.io/refs/heads/main/ringta.lua"))() end) end})
+
+Tabs.DeadRails:AddButton({Title="Ringta Dead Rails",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/erewe23/deadrailsring.github.io/refs/heads/main/ringta.lua"))() end) end})
+Tabs.DeadRails:AddButton({Title="Foxname Dead Rails",Callback=function() pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Dead-Rails-Beta-Foxname-hub-script-194122"))() end) end})
+Tabs.DeadRails:AddButton({Title="DP Hub Dead Rails",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/COOLXPLO/DP-HUB-coolxplo/refs/heads/main/Deadrails.lua"))() end) end})
+Tabs.DeadRails:AddButton({Title="Nat Hub Dead Rails",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/GhostPlayer352/Test4/refs/heads/main/Vehicle%20Fly%20Gui"))() end) end})
+
+Tabs.Brainrot:AddButton({Title="Steal A Brainrot Script",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/Brainrot-Script/main/Brainrot.lua"))() end) end})
+Tabs.Brainrot:AddButton({Title="Neox Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/hassanxzayn-lua/NEOXHUBMAIN/refs/heads/main/StealABrainrot"))() end) end})
+Tabs.Brainrot:AddButton({Title="Gumanba Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/gumanba/Scripts/refs/heads/main/StealaBrainrot"))() end) end})
+Tabs.Brainrot:AddButton({Title="Echo Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/acesolos/Echo/refs/heads/main/hehe"))() end) end})
+Tabs.Brainrot:AddButton({Title="Tbao Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/tbao143/game/refs/heads/main/TbaoHubStealBranrot"))() end) end})
+
+Tabs.AnimalHosp:AddButton({Title="Animal Hospital",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/AnimalHospital/main/AnimalHospital.lua"))() end) end})
+Tabs.AnimalHosp:AddButton({Title="MinityD Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/MinityD/roblox-utils/main/animal%20hospital.lua"))() end) end})
+Tabs.AnimalHosp:AddButton({Title="Solix Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/bao8jl/solixhub/main/loader"))() end) end})
+Tabs.AnimalHosp:AddButton({Title="Foxname Hub AH",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/caomod2077/Script/main/FN_AnimalHospital.lua"))() end) end})
+
+Tabs.BanHammer:AddButton({Title="Ban Hammer Script",Callback=function() pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Ban-Hammer-Script-58232"))() end) end})
+
+Tabs.CookiedFE:AddButton({Title="C00lkidd FE V1",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/cfsmi2/c00lguiv1/refs/heads/main/Main.lua"))() end) end})
+
+Tabs.Godmode:AddButton({Title="Godmode Script",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Rawbr10/Roblox-Scripts/refs/heads/main/God%20Mode%20Script%20Universal"))() end) end})
+
+Tabs.FlyGuiV3:AddButton({Title="Fly GUI V3",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.txt"))() end) end})
+
+Tabs.SonicR15:AddButton({Title="Sonic R15",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Azizanzz0/FE-R15-Sonic-X-Super/refs/heads/main/Protected%20SonicXSuper.txt"))() end) end})
+
+Tabs.Evomon:AddButton({Title="Evomon Script",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/Evomon/main/Evomon.lua"))() end) end})
+Tabs.Evomon:AddButton({Title="Zenikeit Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/zenikeit/script/refs/heads/main/evomonhub-nokey.lua"))() end) end})
+Tabs.Evomon:AddButton({Title="B8Fs2nMB Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://pastefy.app/B8Fs2nMB/raw"))() end) end})
+Tabs.Evomon:AddButton({Title="CmOZ5XyD Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://pastefy.app/cmOZ5XyD/raw"))() end) end})
+
+Tabs.Popular:AddButton({Title="Tsunami Survival",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/Tsunami-Game/main/Tsunami.lua"))() end) end})
+Tabs.Popular:AddButton({Title="Arsenal",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Exunys/AirHub/main/Loader.lua"))() end) end})
+Tabs.Popular:AddButton({Title="BedWars",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Exunys/VapeV4/main/Loader.lua"))() end) end})
+Tabs.Popular:AddButton({Title="Soc Lo",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/anuragaming1/anura/refs/heads/main/soclo.lua"))() end) end})
+
+Tabs.Universal:AddButton({Title="Infinite Yield",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))() end) end})
+Tabs.Universal:AddButton({Title="Dex Explorer",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/dex.lua"))() end) end})
+Tabs.Universal:AddButton({Title="Dark Dex V4",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Babyhamsta/RBLX_Scripts/main/Universal/DarkDexV4.lua"))() end) end})
+Tabs.Universal:AddButton({Title="CMD X",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/Source"))() end) end})
+Tabs.Universal:AddButton({Title="Ghost Hub",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/GhostPlayer352/Test4/main/GhostHub"))() end) end})
+Tabs.Universal:AddButton({Title="Teleportica TP",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Telxr/Teleportica/refs/heads/main/Telepo"))() end) end})
+Tabs.Universal:AddButton({Title="Aimbot Mobile ESP",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/DanielHubll/DanielHubll/refs/heads/main/Aimbot%20Mobile"))() end) end})
+Tabs.Universal:AddButton({Title="Slap Farm",Callback=function() pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Slap-Battles-Slap-Farm-39019"))() end) end})
+Tabs.Universal:AddButton({Title="Hop Server VIP",Callback=function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/anuragaming1/Meow_gaming/refs/heads/main/Servervip.lua.txt"))() end) end})
